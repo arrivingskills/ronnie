@@ -1,4 +1,4 @@
-"""RAG Chatbot — loads PDF/TXT docs into ChromaDB, queries with Ollama enhancement.
+"""RAG Chatbot — loads PDF/TXT/HTML docs into ChromaDB, queries with Ollama enhancement.
 
 Usage:
     python rag_chatbot.py           # chat using existing index
@@ -7,6 +7,7 @@ Usage:
 
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 import chromadb
@@ -73,6 +74,41 @@ def load_pdf(path: Path) -> str:
     return "\n".join(pages)
 
 
+class _HTMLTextExtractor(HTMLParser):
+    """Minimal HTML parser that strips tags and collects visible text."""
+
+    _SKIP_TAGS = {"script", "style", "head", "meta", "link", "noscript"}
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._parts: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag.lower() in self._SKIP_TAGS:
+            self._skip += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in self._SKIP_TAGS:
+            self._skip = max(0, self._skip - 1)
+
+    def handle_data(self, data: str) -> None:
+        if self._skip == 0:
+            text = data.strip()
+            if text:
+                self._parts.append(text)
+
+    def get_text(self) -> str:
+        return " ".join(self._parts)
+
+
+def load_html(path: Path) -> str:
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    parser = _HTMLTextExtractor()
+    parser.feed(raw)
+    return parser.get_text()
+
+
 def load_all_documents(docs_dir: Path) -> list[tuple[str, str]]:
     """Return a list of ``(filename, full_text)`` for every PDF and TXT in *docs_dir*."""
     results: list[tuple[str, str]] = []
@@ -84,6 +120,9 @@ def load_all_documents(docs_dir: Path) -> list[tuple[str, str]]:
         elif suffix == ".pdf":
             print(f"  [pdf] {path.name}")
             results.append((path.name, load_pdf(path)))
+        elif suffix in {".html", ".htm"}:
+            print(f"  [html] {path.name}")
+            results.append((path.name, load_html(path)))
     return results
 
 
