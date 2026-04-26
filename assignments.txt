@@ -1,0 +1,41 @@
+Assignment 1 — Variables and simple calculation (no functions)
+Write a short script that:
+- Declares two numeric variables `a` and `b` with any starting values.
+- Calculates a third variable `c` as `a * 2 + b` and assigns it to a variable.
+- Updates `a` by subtracting `b` from it.
+- Prints `a`, `b`, and `c`.
+Include a one-line comment explaining the order in which each assignment happens.
+
+
+Assignment 2 — If / elif / else practice (no functions)
+Write a short script that:
+- Declares a variable `value` and assigns it an integer.
+- Uses `if` / `elif` / `else` to print "positive", "negative", or "zero" depending on `value`.
+- Add an `elif` that prints "the answer" if `value` is exactly 42.
+Do not wrap this code in a function — just top-level statements.
+
+
+Assignment 3 — Lists, indexing, and mutation (no functions)
+Write a script that:
+- Creates a list `items` with at least four elements.
+- Replaces the second element with the string "REPLACED".
+- Removes the last element using a list method.
+- Assigns a slice of the modified list (middle two elements) to `slice_part` and prints it.
+Add a short comment describing what `items[-1]` would return on the original list.
+
+
+Assignment 4 — For loops and accumulating results (no functions)
+Write a script that:
+- Creates a list `numbers` with several integers.
+- Uses a `for` loop and an accumulator variable `product` (start at 1) to compute the product of all numbers.
+- Prints `product` after the loop.
+Add a one-line comment explaining the accumulator's update each iteration.
+
+
+Assignment 5 — Loop + conditionals: filter and build a new list (no functions)
+Write a script that:
+- Creates a list `values` with integers and sets an integer `threshold`.
+- Iterates over `values` with a `for` loop.
+- If a value is strictly greater than `threshold`, multiply it by 10 and `append()` it to a new list `evens_or_pass`.
+- After the loop, print the new list.
+Include a short comment describing how `append()` differs from assigning by index.

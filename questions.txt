@@ -1,0 +1,57 @@
+1) Variables and assignment
+Explain what this code does and what values each variable holds at the end. Do NOT provide the final numeric answers—describe how you would determine them.
+
+x = 5
+y = x + 3
+x = x * 2
+z = y - x
+
+(Concept tested: variable assignment and order of operations.)
+
+
+2) If / elif / else branching
+Read the snippet and explain which branch will run and why (do not compute final printed value). Describe how Python evaluates the conditions and the role of the `elif` and `else` clauses.
+
+value = 10
+if value > 10:
+    print("greater")
+elif value == 10:
+    print("equal")
+else:
+    print("smaller")
+
+(Concept tested: conditional evaluation and equality vs. inequality.)
+
+
+3) Lists and indexing
+Explain how indexing and slicing work in the following code and what operations change the list. Do NOT give the final list — instead describe each step and how it affects the list structure.
+
+items = ["a", "b", "c", "d"]
+items[1] = "x"
+last = items[-1]
+slice_part = items[1:3]
+
+(Concept tested: list mutation, negative indices, and slicing semantics.)
+
+
+4) For loops and accumulation
+Describe how the loop iterates and how the accumulator changes each iteration. Do NOT provide the final accumulated result—explain the iteration process and how each element is processed.
+
+numbers = [1, 2, 3, 4]
+sum_total = 0
+for n in numbers:
+    sum_total += n
+
+(Concept tested: for-loop iteration over a list and in-loop variable updates.)
+
+
+5) Combining lists, for loops, and conditionals
+Explain what this code is intended to do and how elements are selected and added to `evens`. Do NOT give the final `evens` list—describe the filtering logic and the role of `append()`.
+
+values = [0, 1, 2, 3, 4, 5]
+evens = []
+for v in values:
+    if v % 2 == 0:
+        evens.append(v)
+
+(Concept tested: loop+if filtering, modulus operator, and list append.)
